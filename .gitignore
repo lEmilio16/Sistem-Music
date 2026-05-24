@@ -1,0 +1,46 @@
+# ====================================================================
+# CONFIGURACIÓN PARA EL BACKEND (FastAPI / Python)
+# ====================================================================
+
+# Entornos virtuales (¡Imprescindible no subirlos!)
+.venv/
+venv/
+env
+ENV/
+Scripts/
+.env
+
+# Caché de Python
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Archivos de configuración local y credenciales (Base de datos, tokens, etc.)
+backend/.env
+backend/**/*.db
+backend/*.sqlite3
+
+# ====================================================================
+# CONFIGURACIÓN PARA EL FRONTEND (HTML / CSS / JS)
+# ====================================================================
+
+# Por ahora es web estática, pero si llegas a usar algún paquete o preprocesador:
+node_modules/
+.DS_Store
+Thumbs.db
+
+# ====================================================================
+# CONFIGURACIÓN DEL IDE / EDITOR DE CÓDIGO
+# ====================================================================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Configuracion del manejo de ia
+graphify-out/

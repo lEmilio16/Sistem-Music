@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Álbumes - Sistem Music</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <link
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+            rel="stylesheet"
+        />
+        <link href="css/styles.css" rel="stylesheet" />
+    </head>
+    <body>
+        <div class="d-flex min-vh-100">
+            <!-- Sidebar -->
+            <nav class="sidebar bg-dark text-white">
+                <div class="sidebar-header p-4 border-bottom">
+                    <h5 class="mb-0">
+                        <i class="fas fa-music me-2"></i>
+                        Sistem Music
+                    </h5>
+                    <small class="text-muted">v1.0</small>
+                </div>
+
+                <ul class="nav flex-column p-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-chart-line me-2"></i>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="artists.html">
+                            <i class="fas fa-user-tie me-2"></i>
+                            Artistas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="albums.html">
+                            <i class="fas fa-compact-disc me-2"></i>
+                            Álbumes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="songs.html">
+                            <i class="fas fa-music me-2"></i>
+                            Canciones
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-footer p-3 border-top mt-auto">
+                    <small class="text-muted d-block mb-2">Conectado a:</small>
+                    <small class="text-success">
+                        <i class="fas fa-dot-circle me-1"></i>
+                        API Local
+                    </small>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <div class="content flex-grow-1">
+                <!-- Navbar -->
+                <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+                    <div class="container-fluid">
+                        <span class="navbar-brand mb-0 h1">
+                            <i class="fas fa-compact-disc me-2"></i>
+                            Gestión de Álbumes
+                        </span>
+                        <button
+                            class="navbar-toggler"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#navbarNav"
+                        >
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbarNav">
+                            <ul class="navbar-nav ms-auto">
+                                <li class="nav-item">
+                                    <button
+                                        class="btn btn-primary"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#addAlbumModal"
+                                    >
+                                        <i class="fas fa-plus me-2"></i>
+                                        Nuevo Álbum
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Page Content -->
+                <div class="container-fluid p-4">
+                    <!-- Search and Filter -->
+                    <div class="card border-0 mb-4">
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="searchAlbum"
+                                        placeholder="Buscar álbum..."
+                                    />
+                                </div>
+                                <div class="col-md-6">
+                                    <button
+                                        class="btn btn-outline-secondary w-100"
+                                        onclick="loadAlbums()"
+                                    >
+                                        <i class="fas fa-sync me-2"></i>
+                                        Actualizar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cards Grid -->
+                    <div id="albums-container" class="row">
+                        <div class="col-12 text-center p-4">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Cargando...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Album Modal -->
+        <div class="modal fade" id="addAlbumModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0">
+                    <div class="modal-header border-bottom">
+                        <h5 class="modal-title">
+                            <i class="fas fa-plus me-2"></i>
+                            Nuevo Álbum
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="albumForm">
+                            <div class="mb-3">
+                                <label class="form-label">Título del Álbum</label>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="albumTitle"
+                                    placeholder="Ej: Abbey Road"
+                                    required
+                                />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Año de Lanzamiento</label>
+                                <input
+                                    type="number"
+                                    class="form-control"
+                                    id="albumYear"
+                                    placeholder="Ej: 2023"
+                                    required
+                                />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Artista</label>
+                                <select class="form-control" id="albumArtist" required>
+                                    <option value="">Selecciona un artista...</option>
+                                </select>
+                            </div>
+                            <input type="hidden" id="albumId" />
+                        </form>
+                    </div>
+                    <div class="modal-footer border-top">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="saveAlbum()">
+                            <i class="fas fa-save me-2"></i>
+                            Guardar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div class="modal fade" id="deleteAlbumConfirmModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0">
+                    <div class="modal-header border-bottom bg-danger bg-opacity-10">
+                        <h5 class="modal-title text-danger">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Confirmar eliminación
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>
+                            ¿Está seguro que desea eliminar el álbum
+                            <strong id="deleteAlbumName"></strong>
+                            ?
+                        </p>
+                        <p class="text-danger small">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Esta acción no se puede deshacer.
+                        </p>
+                    </div>
+                    <div class="modal-footer border-top">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+                        <button type="button" class="btn btn-danger" onclick="confirmDeleteAlbum()">
+                            <i class="fas fa-trash me-2"></i>
+                            Eliminar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/api.js"></script>
+        <script src="js/albums.js"></script>
+    </body>
+</html>
